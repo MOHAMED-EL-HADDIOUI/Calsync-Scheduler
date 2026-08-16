@@ -1,0 +1,30 @@
+# Minimal image for staging: runtime dependencies + built artefacts only.
+# Build from the repository root so the whole tree is available:
+#   docker build -t calsync-staging -f Dockerfile.staging .
+FROM node:20-slim
+
+# git is required because some pnpm dependencies resolve from git URLs.
+RUN apt-get update && apt-get install -y --no-install-recommends git \
+  && rm -rf /var/lib/apt/lists/*
+
+ENV PNPM_HOME=/root/.local/share/pnpm
+ENV PATH=$PNPM_HOME:$PATH
+RUN corepack enable
+
+WORKDIR /app
+COPY package.json pnpm-lock.yaml ./
+COPY patches ./patches
+RUN pnpm install --frozen-lockfile --prod
+
+COPY dist ./dist
+COPY shared ./shared
+COPY server ./server
+
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV HOST=0.0.0.0
+
+EXPOSE 3000
+# The entry point binds HOST:PORT (HOST=0.0.0.0 for container access) and
+# refuses to start if environment validation or the database probe fails.
+CMD ["node", "dist/index.js"]

@@ -1,0 +1,50 @@
+{
+  "name": "calsync-desktop",
+  "version": "1.0.7",
+  "private": true,
+  "description": "Native CalSync desktop shell",
+  "author": "CalSync",
+  "main": "main.cjs",
+  "scripts": {
+    "dev": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.calsync.desktop",
+    "productName": "CalSync",
+    "artifactName": "CalSync-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.business"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office"
+    },
+    "extraResources": [
+      {
+        "to": "dist",
+        "from": "../dist"
+      }
+    ],
+    "icon": "build/icon.png"
+  },
+  "devDependencies": {
+    "electron": "^43.4.0",
+    "electron-builder": "^26.15.3"
+  }
+}

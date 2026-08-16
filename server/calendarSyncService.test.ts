@@ -1,0 +1,6 @@
+import { describe, expect, it, vi } from "vitest";
+import { synchronizeCalendar } from "./calendarSyncService";
+
+describe("synchronizeCalendar", () => {
+  it("deduplicates events and saves the newest checkpoint", async () => { const store = { listCheckpoint: vi.fn().mockResolvedValue({ cursor: "old" }), upsertEvent: vi.fn().mockResolvedValue("updated"), markEventDeleted: vi.fn().mockResolvedValue(true), saveCheckpoint: vi.fn() }; const adapter = { provider: "google", incrementalSync: vi.fn().mockResolvedValue({ nextCursor: "new", events: [{ externalId: "a", title: "old", startsAt: 1, endsAt: 2, cancelled: false, updatedAt: 1 }, { externalId: "a", title: "new", startsAt: 1, endsAt: 2, cancelled: false, updatedAt: 2 }, { externalId: "b", title: "cancelled", startsAt: 1, endsAt: 2, cancelled: true }] }) } as any; await expect(synchronizeCalendar(adapter, store, 4)).resolves.toMatchObject({ updated: 1, deleted: 1, nextCursor: "new" }); expect(store.upsertEvent).toHaveBeenCalledTimes(1); expect(store.upsertEvent).toHaveBeenCalledWith(expect.objectContaining({ providerEventId: "a", title: "new", calendarId: 4 })); expect(store.markEventDeleted).toHaveBeenCalledWith(4, "b"); expect(store.saveCheckpoint).toHaveBeenCalledWith(4, expect.objectContaining({ cursor: "new" })); });
+});
