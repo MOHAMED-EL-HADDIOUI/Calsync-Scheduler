@@ -1,56 +1,119 @@
-# CalSync
+<div align="center">
+  <img src="client/public/brand/calsync-logo.svg" width="140" alt="CalSync logo" />
 
-CalSync is a full-stack appointment scheduling and public booking application. It combines a private scheduling workspace for practitioners with an anonymous self-serve booking flow for their clients, all wrapped in the "Quiet Operations" design language — a cream workspace with forest, coral, and sand accents.
+  <h1>CalSync</h1>
 
-## Features
+  <p>
+    <strong>Keep the week moving.</strong><br />
+    A calm scheduling workspace for practitioners, and an effortless self-serve
+    booking page for their clients.
+  </p>
 
-- **Scheduling workspace** — weekly calendar with appointments and recurring series (instance- and series-scoped edits)
-- **Public booking** — shareable booking page by slug; clients book, reschedule, or cancel through one-time management links
-- **Calendar sync** — Google and Outlook via OAuth, iCloud via CalDAV, with incremental checkpoint-based sync and a durable job queue
-- **Notifications** — email/SMS confirmations, reminders, in-app notifications, and browser web push
-- **AI-assisted scheduling** — review-first proposals: the model suggests appointment types, availability, or events, and nothing is saved until you apply a reviewed proposal
+  <p>
+    <img src="https://github.com/MOHAMED-EL-HADDIOUI/Calsync-Scheduler/actions/workflows/ci.yml/badge.svg" alt="CI status" />
+    <img src="https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white" alt="React 19" />
+    <img src="https://img.shields.io/badge/tRPC-typed_API-2596be?logo=trpc&logoColor=white" alt="tRPC" />
+    <img src="https://img.shields.io/badge/MySQL-8.4-4479a1?logo=mysql&logoColor=white" alt="MySQL 8.4" />
+    <img src="https://img.shields.io/badge/Electron-desktop-47848f?logo=electron&logoColor=white" alt="Electron" />
+    <img src="https://img.shields.io/badge/license-MIT-d5b67f" alt="MIT license" />
+  </p>
+</div>
 
-## Tech Stack
+---
+
+## ✨ What is CalSync?
+
+CalSync is a full-stack appointment scheduling and public booking application. It pairs a **private scheduling workspace** — weekly calendar, recurring series, reminders — with a **shareable booking page** where clients book, reschedule, or cancel on their own. No account needed on the client side: every confirmation carries a secure, one-time management link.
+
+The whole experience follows the **"Quiet Operations"** design language: a cream workspace, forest structure, coral attention signals, and sand accents — scheduling software that whispers instead of shouts.
+
+## 🧭 Highlights
+
+- 🗓️ **Scheduling workspace** — week at a glance, appointments and recurring series with instance- or series-scoped edits
+- 🔗 **Public booking by slug** — one link, zero friction; clients manage their own appointments through expiring one-time tokens
+- 🔄 **Calendar sync** — Google & Outlook over OAuth, iCloud over CalDAV; checkpoint-based incremental sync driven by a durable MySQL job queue with leases, backoff, and recovery
+- 🔔 **Notifications that actually arrive** — email/SMS confirmations, reminder scheduler, in-app inbox, and browser web push
+- 🤖 **AI, review-first** — the model proposes appointment types, availability, or events; **nothing is saved until you apply the proposal yourself**
+- 🔐 **Secure by design** — CSRF-checked mutations, HMAC-signed OAuth state, tokens encrypted at rest, hashed booking links, strict CSP, per-route rate limits
+- 🖥️ **Desktop shell** — an Electron wrapper that ships CalSync as a native app
+
+## 🏗️ Tech Stack
 
 | Layer | Technology |
-| --- | --- |
-| Client | React 19, TypeScript, Tailwind 4, shadcn/Radix, wouter, TanStack Query + tRPC |
-| Server | Express, tRPC, zod validation |
-| Database | MySQL with Drizzle ORM |
-| Desktop | Electron wrapper (`electron/`) |
-| Tooling | pnpm 10, Vitest, Prettier |
+| :-- | :-- |
+| **Client** | React 19 · TypeScript · Tailwind 4 · shadcn/Radix · wouter · TanStack Query + tRPC |
+| **Server** | Express · tRPC · zod validation |
+| **Database** | MySQL 8.4 · Drizzle ORM |
+| **Desktop** | Electron |
+| **Tooling** | pnpm 10 · Vitest · GitHub Actions · Prettier |
 
-## Getting Started
-
-```bash
-pnpm install          # install dependencies
-cp .env.example .env  # fill in your configuration
-pnpm dev              # start the dev server (API + Vite)
-pnpm db:push          # generate and run migrations (needs DATABASE_URL)
-```
-
-## Scripts
+## 🚀 Getting Started
 
 ```bash
-pnpm check    # type-check (tsc --noEmit)
-pnpm test     # run server tests (Vitest)
-pnpm build    # build client + server bundle
-pnpm verify   # check + test + build (pre-release gate)
-pnpm format   # format with Prettier
+# 1. Install dependencies
+pnpm install
+
+# 2. Configure your environment
+cp .env.example .env   # fill in DATABASE_URL, secrets, and integrations
+
+# 3. (Optional) Run a local MySQL 8.4 via Docker
+docker compose -f docker-compose.staging.yml up -d
+
+# 4. Create the database schema
+pnpm db:push
+
+# 5. Start the app (API + Vite on http://localhost:3000)
+pnpm dev
 ```
 
-For architecture, environment variables, and conventions, see [CLAUDE.md](./CLAUDE.md).
+### Scripts
 
-## Author
+| Command | What it does |
+| :-- | :-- |
+| `pnpm dev` | Full dev server — tRPC API + Vite middleware |
+| `pnpm check` | Type-check (`tsc --noEmit`) |
+| `pnpm test` | Server test suite (Vitest, no database required) |
+| `pnpm build` | Client bundle + server bundle (`dist/`) |
+| `pnpm verify` | `check` + `test` + `build` — the same gate CI runs |
+| `pnpm start` | Run the production build (`node dist/index.js`) |
+
+Deeper architecture, environment variables, and conventions live in [CLAUDE.md](./CLAUDE.md).
+
+## 🎨 Design System — *Quiet Operations*
+
+| Token | Color | Role |
+| :-- | :-- | :-- |
+| Forest | `#0B4F4A` | Structure, primary actions |
+| Cream | `#F6F0E6` | Paper surfaces, workspace background |
+| Coral | `#EC765D` | Attention signals |
+| Sand | `#D5B67F` | Accents and highlights |
+| Slate | `#26353B` | Reading color |
+
+Type: **Manrope** for the interface, **DM Serif** for editorial accents.
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome. Before pushing, run the full gate: `pnpm verify`.
+
+## 👤 Author
 
 **Mohamed El Haddioui**
 
-- **Portfolio:** [mohamedelhaddioui.netlify.app](https://mohamedelhaddioui.netlify.app/)
-- **GitHub:** [github.com/MOHAMED-EL-HADDIOUI](https://github.com/MOHAMED-EL-HADDIOUI)
-- **Project repository:** [MOHAMED-EL-HADDIOUI/Calsync-Scheduler](https://github.com/MOHAMED-EL-HADDIOUI/Calsync-Scheduler)
-- **LinkedIn:** [linkedin.com/in/mohamed-el-haddioui](https://www.linkedin.com/in/mohamed-el-haddioui-ba8ba8170/)
-- **Email:** [mohamedelhaddiouioffcile@gmail.com](mailto:mohamedelhaddiouioffcile@gmail.com)
+<table>
+  <tr>
+    <td align="center"><a href="https://mohamedelhaddioui.netlify.app/">🌐 Portfolio</a></td>
+    <td align="center"><a href="https://github.com/MOHAMED-EL-HADDIOUI">💻 GitHub</a></td>
+    <td align="center"><a href="https://www.linkedin.com/in/mohamed-el-haddioui-ba8ba8170/">💼 LinkedIn</a></td>
+    <td align="center"><a href="mailto:mohamedelhaddiouioffcile@gmail.com">📫 Email</a></td>
+  </tr>
+</table>
 
-## License
+## 📄 License
 
-MIT
+Released under the [MIT License](https://opensource.org/license/mit).
+
+---
+
+<div align="center">
+  <sub>Built with ☕ and a quiet week.</sub>
+</div>
