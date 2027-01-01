@@ -145,3 +145,5 @@ CalSync*.pptx
 .claude/
 claude.md
 agent.md
+
+# Re-run security ignore-policy CI against the updated default branch.
